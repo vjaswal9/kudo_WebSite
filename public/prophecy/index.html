@@ -19,8 +19,8 @@
 <title>Prophecy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&display=swap" rel="stylesheet">
-<script>try { if (localStorage.getItem('prophecy-theme') === 'felt') document.documentElement.setAttribute('data-theme', 'felt'); } catch (e) {}</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&display=swap" rel="stylesheet">
+<script>try { var t = localStorage.getItem('prophecy-theme'); if (t === 'felt' || t === 'ivory') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
 <style>
   :root {
     color-scheme: dark;
@@ -256,14 +256,14 @@
   .tbtns { display: flex; align-items: center; gap: 8px; }
   .ghost.icon { width: 38px; height: 38px; padding: 0; border-radius: 50%; font-family: var(--serif); font-size: 18px; font-weight: 500; line-height: 1; color: var(--gold); }
   /* ---------- style picker ---------- */
-  .themes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .themes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .theme-opt { text-align: left; padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; font: inherit; transition: border-color .15s, box-shadow .15s; }
   .theme-opt:hover { border-color: var(--gold); }
   .theme-opt[aria-pressed="true"] { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
   .theme-opt .sw { display: flex; gap: 4px; margin-bottom: 8px; }
   .theme-opt .sw i { flex: 1; height: 26px; border-radius: 6px; border: 1px solid rgba(255,255,255,.12); }
   .theme-opt b { display: block; font-size: 14px; font-weight: 700; }
-  .theme-opt .d { display: block; font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .theme-opt .d { display: block; font-size: 11px; line-height: 1.3; color: var(--muted); margin-top: 3px; }
 
   /* the row crossing the table while the turn order changes */
   tbody .lift { background: var(--surface2) !important; box-shadow: inset 0 1px 0 var(--gold), inset 0 -1px 0 var(--gold); }
@@ -367,6 +367,75 @@
   :root[data-theme="felt"] .guide p, :root[data-theme="felt"] .guide li { color: #e4ecdf; }
   :root[data-theme="felt"] .guide .ex { background: rgba(0,0,0,.25); border-color: rgba(242,193,78,.35); }
   :root[data-theme="felt"] .ghost.icon { color: var(--gold); }
+  /* ---------- theme: Ivory (cream paper, black ink, antique gold, didone type) ---------- */
+  :root[data-theme="ivory"] {
+    color-scheme: light;
+    --bg: #f4efe4; --surface: #fcf9f2; --surface2: #efe8da; --ink: #1b1815; --muted: #756c5e;
+    --line: #d5cab4; --soft-line: #e6ddcb; --gold: #8a6a2c; --gold-soft: rgba(138,106,44,.11); --pos: #2d6a4d; --neg: #9a2f3a; --on-gold: #fcf9f2;
+    --serif: "Bodoni Moda", "Bodoni 72", Didot, Georgia, serif;
+  }
+  :root[data-theme="ivory"] body { background: radial-gradient(900px 520px at 50% -10%, #fffdf8, transparent 70%), var(--bg); background-attachment: fixed; }
+  :root[data-theme="ivory"] .toolbar { border-bottom: 1px solid var(--ink); padding-bottom: 12px; margin-bottom: 14px; }
+  :root[data-theme="ivory"] h1 { font-weight: 400; letter-spacing: .2em; }
+  :root[data-theme="ivory"] .suits .rd { color: var(--neg); }
+  :root[data-theme="ivory"] .sub { font-weight: 400; }
+  :root[data-theme="ivory"] .card { border-radius: 2px; box-shadow: inset 0 0 0 5px var(--surface), inset 0 0 0 6px var(--line), 0 18px 44px rgba(70,52,20,.08); }
+  :root[data-theme="ivory"] label.field { letter-spacing: .24em; }
+  :root[data-theme="ivory"] .counts button { border-radius: 50%; font-family: var(--serif); font-weight: 500; font-size: 18px; }
+  :root[data-theme="ivory"] .counts button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+  :root[data-theme="ivory"] .names input, :root[data-theme="ivory"] #setup .pw { background: transparent; border-width: 0 0 1px; border-radius: 0; padding-left: 2px; }
+  :root[data-theme="ivory"] .names input:focus, :root[data-theme="ivory"] #setup .pw:focus { border-color: var(--ink); box-shadow: 0 1px 0 var(--ink); }
+  :root[data-theme="ivory"] .names input::placeholder { color: #a59b89; }
+  :root[data-theme="ivory"] .primary:not(.wa-primary) { background: var(--ink); color: var(--surface); border-radius: 2px; font-weight: 600; letter-spacing: .28em; }
+  :root[data-theme="ivory"] .primary:not(.wa-primary):hover { filter: none; background: #34302a; }
+  :root[data-theme="ivory"] .primary.wa-primary { border-radius: 2px; }
+  :root[data-theme="ivory"] .ghost { border-radius: 2px; border-color: var(--ink); font-weight: 600; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+  :root[data-theme="ivory"] .ghost:hover { background: var(--ink); color: var(--surface); }
+  :root[data-theme="ivory"] .ghost[disabled] { border-color: var(--line); background: transparent; color: var(--ink); }
+  :root[data-theme="ivory"] .ghost.danger:hover { border-color: var(--neg); background: var(--neg); }
+  :root[data-theme="ivory"] .ghost.icon { border-radius: 50%; font-size: 18px; color: var(--ink); text-transform: none; letter-spacing: 0; }
+  :root[data-theme="ivory"] .ghost.icon:hover { color: var(--surface); }
+  :root[data-theme="ivory"] .avatar { color: var(--ink); border-color: var(--ink); font-style: italic; font-weight: 400; font-size: 17px; }
+  :root[data-theme="ivory"] .stand, :root[data-theme="ivory"] .hcard, :root[data-theme="ivory"] .guide .ex { border-radius: 2px; }
+  :root[data-theme="ivory"] .stand.first { border-color: var(--gold); box-shadow: inset 0 -2px 0 var(--gold); }
+  :root[data-theme="ivory"] #winner { border-radius: 2px; background: var(--surface); box-shadow: inset 0 0 0 4px var(--surface), inset 0 0 0 5px var(--gold); }
+  :root[data-theme="ivory"] #winner .who2 { font-style: italic; font-size: 32px; font-weight: 500; }
+  :root[data-theme="ivory"] .wrap { border-radius: 2px; border-color: var(--ink); box-shadow: 0 18px 44px rgba(70,52,20,.1); }
+  :root[data-theme="ivory"] thead th { background: var(--surface); font-weight: 400; font-size: 27px; border-bottom-color: var(--ink); }
+  :root[data-theme="ivory"] thead th.corner { background: var(--surface); font-size: 10px; }
+  :root[data-theme="ivory"] thead th .suit.r { color: var(--neg); opacity: .9; }
+  :root[data-theme="ivory"] thead th .suit:not(.r) { color: var(--ink); }
+  :root[data-theme="ivory"] thead th.now { background: var(--ink); color: var(--surface); box-shadow: none; }
+  :root[data-theme="ivory"] thead th.now small, :root[data-theme="ivory"] thead th.now .suit { color: #dcc38a; }
+  :root[data-theme="ivory"] thead th.now .lockbtn { color: #dcc38a; border-color: #dcc38a; }
+  :root[data-theme="ivory"] thead th.final { color: var(--gold); }
+  :root[data-theme="ivory"] .who .nm { font-family: var(--serif); font-weight: 500; font-size: 17px; }
+  :root[data-theme="ivory"] tfoot .who .nm { font-family: Inter, sans-serif; font-weight: 600; font-size: 10px; }
+  :root[data-theme="ivory"] td.now { background: rgba(138,106,44,.07); }
+  :root[data-theme="ivory"] .inputs input { border-radius: 2px; background: #fffefa; font-family: var(--serif); font-weight: 600; font-size: 20px; }
+  :root[data-theme="ivory"] .inputs input.a { color: var(--gold); }
+  :root[data-theme="ivory"] .inputs input:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(138,106,44,.28); }
+  :root[data-theme="ivory"] .inputs input::placeholder { color: #aea390; font-family: Inter, sans-serif; }
+  :root[data-theme="ivory"] .inputs input.p[readonly] { background: var(--surface2); }
+  :root[data-theme="ivory"] .inputs input.a[readonly].empty { background: repeating-linear-gradient(135deg, transparent 0 5px, rgba(60,45,20,.08) 5px 6px), var(--surface2); }
+  :root[data-theme="ivory"] .inputs input.shake { border-color: var(--neg); }
+  :root[data-theme="ivory"] .total .tv { font-family: var(--serif); font-weight: 500; font-size: 23px; }
+  :root[data-theme="ivory"] td.hit { background: rgba(45,106,77,.08); }
+  :root[data-theme="ivory"] td.miss { background: rgba(154,47,58,.06); }
+  :root[data-theme="ivory"] td.final { font-family: var(--serif); font-weight: 500; font-size: 25px; }
+  :root[data-theme="ivory"] .bid .n { font-weight: 500; }
+  :root[data-theme="ivory"] .hhead:hover { background: var(--gold-soft); }
+  :root[data-theme="ivory"] dialog { border-radius: 2px; border-color: var(--ink); }
+  :root[data-theme="ivory"] dialog::backdrop { background: rgba(40,32,20,.45); }
+  :root[data-theme="ivory"] dialog.sheet { box-shadow: 0 24px 70px rgba(40,30,10,.3); }
+  :root[data-theme="ivory"] dialog .pw { border-radius: 2px; background: #fffefa; }
+  :root[data-theme="ivory"] #toast { border-radius: 2px; background: var(--surface); box-shadow: 0 10px 30px rgba(40,30,10,.22); }
+  :root[data-theme="ivory"] #toast.error { background: #fbeeed; }
+  :root[data-theme="ivory"] .guide h2 { font-style: italic; font-weight: 500; }
+  :root[data-theme="ivory"] .guide p, :root[data-theme="ivory"] .guide li { color: #3d372e; }
+  :root[data-theme="ivory"] .theme-opt { border-radius: 2px; }
+  :root[data-theme="ivory"] .theme-opt[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+  :root[data-theme="ivory"] .theme-opt .sw i { border-color: rgba(0,0,0,.16); }
   .hidden { display: none !important; }
 
   @media (max-width: 480px) {
@@ -375,6 +444,7 @@
     .who { gap: 7px; } .who .avatar { width: 26px; height: 26px; font-size: 13px; } .who .nm { font-size: 14px; }
     .who .rk { display: none; }
     td.cell-td { min-width: 100px; }
+    .counts { gap: 6px; } .counts button { width: 42px; height: 42px; }
   }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
@@ -400,6 +470,10 @@
       <button type="button" class="theme-opt" data-theme="felt" aria-pressed="false">
         <span class="sw"><i style="background:#0f3b2c"></i><i style="background:#f2c14e"></i><i style="background:#fffdf6"></i></span>
         <b>Card table</b><span class="d">Emerald felt, playing cards</span>
+      </button>
+      <button type="button" class="theme-opt" data-theme="ivory" aria-pressed="false">
+        <span class="sw"><i style="background:#f4efe4"></i><i style="background:#1b1815"></i><i style="background:#8a6a2c"></i></span>
+        <b>Ivory</b><span class="d">Cream paper and black ink</span>
       </button>
     </div>
     <label class="field" id="count-label">How many players?</label>
@@ -439,7 +513,7 @@
   <div class="guide">
     <h2>Setting up</h2>
     <ol>
-      <li>Pick a <b>style</b>: <b>Classic</b> is charcoal and gold, <b>Card table</b> is emerald felt with playing-card headers and poker-chip names. Your choice is remembered, and the shared results picture follows it. You can change it on this screen at any time.</li>
+      <li>Pick a <b>style</b>: <b>Classic</b> is charcoal and gold, <b>Card table</b> is emerald felt with playing-card headers and poker-chip names, and <b>Ivory</b> is cream paper, black ink and antique gold. Your choice is remembered, and the shared results picture follows it. You can change it on this screen at any time.</li>
       <li>Choose how many players there are, from 3 to 8, and type their names <b>in the order they take turns</b>: the first name prophesies first in round one. Under the player numbers the page tells you how many rounds that makes (see Players and rounds).</li>
       <li>Choose an <b>admin password</b>. Only the scorekeeper should know it. It is needed to correct a prophecy after it locks (see Fixing a mistake). Pick something you will remember, because it cannot be recovered.</li>
       <li>Tap <b>Deal me in</b>. One person keeps score on their phone for the whole game.</li>
@@ -980,7 +1054,7 @@
 
       rockets = rockets.filter(function (r) {
         r.x += r.vx * dt; r.y += r.vy * dt; r.vy += .19 * k * dt;
-        ctx.globalAlpha = 1; ctx.fillStyle = '#fff3d6';
+        ctx.globalAlpha = 1; ctx.fillStyle = CV.rocket;
         ctx.beginPath(); ctx.arc(r.x, r.y, 2, 0, 6.283); ctx.fill();
         if (r.vy > -1.6 * k) { explode(r.x, r.y, r.col); return false; }
         return true;
@@ -1174,16 +1248,21 @@
   /* ---------- results image and sharing ---------- */
   var PALETTES = {
     classic: { bg: '#0f0e0d', surface2: '#1f1c19', ink: '#f3ede2', muted: '#9a9184', line: '#3a352e', gold: '#c9a96a', pos: '#93b79f', neg: '#c98a8a',
+      rule: 'rgba(255,255,255,.07)', rocket: '#fff3d6', serif: '"Playfair Display", Georgia, "Times New Roman", serif',
       fw: ['#c9a96a', '#e3c98f', '#f3ede2', '#f3ede2', '#c98a8a', '#93b79f'] },
     felt: { bg: '#0a2e22', surface2: '#145040', ink: '#fbf6e9', muted: '#a6c9b8', line: '#1f6a50', gold: '#f2c14e', pos: '#8cf0b4', neg: '#ff9494',
-      fw: ['#f2c14e', '#ffe08a', '#fbf6e9', '#ff6b6b', '#8cf0b4', '#6cc3ff'] }
+      rule: 'rgba(255,255,255,.07)', rocket: '#fff3d6', serif: '"Playfair Display", Georgia, "Times New Roman", serif',
+      fw: ['#f2c14e', '#ffe08a', '#fbf6e9', '#ff6b6b', '#8cf0b4', '#6cc3ff'] },
+    ivory: { bg: '#f4efe4', surface2: '#ebe3d2', ink: '#1b1815', muted: '#756c5e', line: '#d5cab4', gold: '#8a6a2c', pos: '#2d6a4d', neg: '#9a2f3a',
+      rule: 'rgba(27,24,21,.12)', rocket: '#8a6a2c', serif: '"Bodoni Moda", "Bodoni 72", Didot, Georgia, serif',
+      fw: ['#b08a3c', '#c9a455', '#8a6a2c', '#1b1815', '#9a2f3a', '#2d6a4d'] }
   };
   var CV = PALETTES.classic;
   function alpha(hex, a) {
     var n = parseInt(hex.slice(1), 16);
     return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')';
   }
-  var SERIF = '"Playfair Display", Georgia, "Times New Roman", serif';
+  var SERIF = CV.serif;   // follows the chosen style, see applyTheme
   var SANS = 'Inter, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
 
   function computeRec(rec) {
@@ -1222,7 +1301,7 @@
   function drawResults(rec) {
     var ready = Promise.resolve();
     if (document.fonts && document.fonts.load) {
-      ready = Promise.all([document.fonts.load('500 40px "Playfair Display"'), document.fonts.load('600 20px Inter'), document.fonts.load('700 20px Inter')]).catch(function () {});
+      ready = Promise.all([document.fonts.load('500 40px ' + SERIF), document.fonts.load('600 20px Inter'), document.fonts.load('700 20px Inter')]).catch(function () {});
     }
     return ready.then(function () {
       var cr = computeRec(rec), n = rec.names.length;
@@ -1302,7 +1381,7 @@
         ctx.textAlign = 'center'; ctx.font = '700 40px ' + SANS;
         ctx.fillStyle = lead ? CV.gold : (tt.final > 0 ? CV.pos : tt.final < 0 ? CV.neg : CV.ink);
         ctx.fillText(String(tt.final), xT + totW / 2, y + rowH / 2 + 14);
-        ctx.strokeStyle = 'rgba(255,255,255,.07)'; ctx.lineWidth = 1;
+        ctx.strokeStyle = CV.rule; ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(M, y + rowH + .5); ctx.lineTo(M + inner, y + rowH + .5); ctx.stroke();
       });
 
@@ -1319,7 +1398,7 @@
       ctx.strokeStyle = alpha(CV.gold, .5); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(M, yb); ctx.lineTo(M + inner, yb); ctx.stroke();
 
       // column rules
-      ctx.strokeStyle = 'rgba(255,255,255,.07)'; ctx.lineWidth = 1;
+      ctx.strokeStyle = CV.rule; ctx.lineWidth = 1;
       [xName, xR(0)].concat(RR.map(function (c, r) { return xR(r + 1); })).forEach(function (x) {
         ctx.beginPath(); ctx.moveTo(x + .5, y0); ctx.lineTo(x + .5, yb + bidH); ctx.stroke();
       });
@@ -1583,9 +1662,10 @@
   /* ---------- style (theme) ---------- */
   var THEME_KEY = 'prophecy-theme';
   function applyTheme(t) {
-    t = t === 'felt' ? 'felt' : 'classic';
-    if (t === 'felt') document.documentElement.setAttribute('data-theme', 'felt'); else document.documentElement.removeAttribute('data-theme');
+    if (!PALETTES.hasOwnProperty(t)) t = 'classic';
+    if (t === 'classic') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', t);
     CV = PALETTES[t];
+    SERIF = CV.serif;
     var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', CV.bg);
     document.querySelectorAll('.theme-opt').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.theme === t); });
     try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
@@ -1594,7 +1674,7 @@
     b.addEventListener('click', function () { applyTheme(b.dataset.theme); });
   });
   var savedTheme = 'classic';
-  try { savedTheme = localStorage.getItem(THEME_KEY) === 'felt' ? 'felt' : 'classic'; } catch (e) {}
+  try { savedTheme = localStorage.getItem(THEME_KEY) || 'classic'; } catch (e) {}
   applyTheme(savedTheme);
 
   game = load();
