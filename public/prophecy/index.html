@@ -435,7 +435,7 @@
     <h2>Setting up</h2>
     <ol>
       <li>Pick a <b>style</b>: <b>Classic</b> is charcoal and gold, <b>Card table</b> is emerald felt with playing-card headers and poker-chip names. Your choice is remembered, and the shared results picture follows it. You can change it on this screen at any time.</li>
-      <li>Choose how many players there are, from 3 to 8, and type their names. Under the player numbers the page tells you how many rounds that makes (see Players and rounds).</li>
+      <li>Choose how many players there are, from 3 to 8, and type their names <b>in the order they take turns</b>: the first name prophesies first in round one. Under the player numbers the page tells you how many rounds that makes (see Players and rounds).</li>
       <li>Choose an <b>admin password</b>. Only the scorekeeper should know it. It is needed to correct a prophecy after it locks (see Fixing a mistake). Pick something you will remember, because it cannot be recovered.</li>
       <li>Tap <b>Deal me in</b>. One person keeps score on their phone for the whole game.</li>
     </ol>
@@ -456,7 +456,9 @@
     <ol>
       <li>Each column of the scorecard is one round, headed by the number of <b>cards</b> dealt in it. The first column is the biggest round, and <span class="gold">NOW</span> marks the round you are on.</li>
       <li>Only the round being played is open. Every other round is locked, and the next round opens as soon as the current one is complete.</li>
-      <li>Every player <b>prophesies</b> how many tricks they will win. Type it in the top box of their cell. A prophecy cannot be more than the cards dealt, and the page will tell you if it is. In rounds of 10 or more cards, numbers can have two digits: type both digits, such as 1 then 2 for 12. A single 1 waits about a second for a second digit before it counts, or counts straight away when you move to another box.</li>
+      <li>Players take it in turns to prophesy first. The first name entered starts round one, the second name starts round two, and so on, going back to the top of the list when everyone has had a turn. The rows <b>move each round</b> so that whoever prophesies first is always at the top.</li>
+      <li>Every player <b>prophesies</b> how many tricks they will win. Type it in the top box of their cell. A prophecy cannot be more than the cards dealt, and the page will tell you if it is. In rounds of 10 or more cards, numbers can have two digits: type both digits, such as 1 then 2 for 12. A single 1 waits a second and a half for a second digit before it counts, or counts straight away when you move to another box.</li>
+      <li>As soon as a prophecy is in, the cursor <b>jumps to the next player</b>, from the top row downwards. After the last one the keyboard closes.</li>
       <li>When everyone has prophesied, the prophecies <b>lock</b> and the <b>Bids</b> row shows the total of all the prophecies against the cards dealt: over, under or even.</li>
       <li>Play the round. Then type each player's <b>actual</b> tricks in the bottom box. The running total appears on the right of each cell, with that round's points beneath it.</li>
     </ol>
@@ -758,6 +760,24 @@
     });
   }
 
+  // Players take turns to prophesy first: round 1 starts with the first name entered, round 2 with the
+  // second, and so on round the table. Indexes returned are positions in game.names.
+  function playOrder(r) {
+    var n = game.names.length;
+    return game.names.map(function (_, i) { return (r + i) % n; });
+  }
+  // Rows are shown in the turn order of the round being played, so whoever prophesies first is on top.
+  function orderRows() {
+    var body = $('board').tBodies[0];
+    var order = playOrder(Math.min(currentRound(), ROUNDS.length - 1));
+    var shown = Array.prototype.map.call(body.rows, function (tr) { return +tr.dataset.pi; });
+    if (shown.join() === order.join()) return;
+    var active = document.activeElement, inRows = !!active && body.contains(active);
+    order.forEach(function (pi) { body.appendChild(body.querySelector('tr[data-pi="' + pi + '"]')); });
+    // moving a row drops keyboard focus: give it back if that box can still be typed in
+    if (inRows) { if (active.readOnly) active.blur(); else active.focus(); }
+  }
+
   function refreshBids() {
     ROUNDS.forEach(function (c, r) {
       var td = $('board').querySelector('tfoot td[data-r="' + r + '"]');
@@ -767,6 +787,7 @@
 
   function refreshTotals() {
     refreshLocks();
+    orderRows();
     refreshBids();
     var finals = [];
     game.names.forEach(function (_, pi) {
@@ -1349,13 +1370,29 @@
       setTimeout(function () { el.classList.remove('shake'); }, 400);
       toast(game.names[pi] + ': ' + (k === 'p' ? 'a prophecy' : 'an actual') + ' of ' + val + ' is not possible. Only ' +
         max + (max === 1 ? ' card was' : ' cards were') + ' dealt this round.', true);
-      return;
+      return false;
     }
     el.value = val === null ? '' : val;
     hideToast();
     game[k][pi][r] = val;
     save();
     refreshTotals();
+    return true;
+  }
+  // After a prophecy, move on to the next player in turn order who still has to give one.
+  // When that was the last, close the keyboard so the bids total is in view.
+  function nextProphet(el) {
+    var pi = +el.dataset.pi, r = +el.dataset.r;
+    if (el.dataset.k !== 'p' || game.p[pi][r] === null) return;
+    var order = playOrder(r), at = order.indexOf(pi);
+    for (var i = 1; i < order.length; i++) {
+      var q = order[(at + i) % order.length];
+      if (game.p[q][r] === null) {
+        $('board').querySelector('input[data-pi="' + q + '"][data-r="' + r + '"][data-k="p"]').focus();
+        return;
+      }
+    }
+    el.blur();
   }
   // With 10 or more cards a lone "1" may be the start of "10" to "17". Wait for the next digit (or for the
   // box to lose focus) before counting it, so the round cannot lock halfway through typing a number.
@@ -1365,10 +1402,13 @@
     clearTimeout(el._pend); el._pend = null;
     var digits = el.value.replace(/\D/g, '');
     if (ROUNDS[+el.dataset.r] >= 10 && digits === '1') {
-      el._pend = setTimeout(function () { el._pend = null; applyEntry(el); }, 1100);
+      el._pend = setTimeout(function () {
+        el._pend = null;
+        if (applyEntry(el) && document.activeElement === el) nextProphet(el);
+      }, 1500);
       return;
     }
-    applyEntry(el);
+    if (applyEntry(el)) nextProphet(el);
   });
   $('board').addEventListener('focusout', function (e) {
     var el = e.target;
