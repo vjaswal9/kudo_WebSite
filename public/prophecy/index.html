@@ -265,6 +265,11 @@
   .theme-opt b { display: block; font-size: 14px; font-weight: 700; }
   .theme-opt .d { display: block; font-size: 12px; color: var(--muted); margin-top: 1px; }
 
+  /* the row crossing the table while the turn order changes */
+  tbody .lift { background: var(--surface2) !important; box-shadow: inset 0 1px 0 var(--gold), inset 0 -1px 0 var(--gold); }
+  tbody td.lift { position: relative; z-index: 1; }
+  tbody th.name.lift { z-index: 4; }
+
   /* ---------- theme: Card table (emerald felt, gold trim, playing cards) ---------- */
   :root[data-theme="felt"] {
     --bg: #0a2e22; --surface: #0f3b2c; --surface2: #145040; --ink: #fbf6e9; --muted: #a6c9b8;
@@ -456,7 +461,7 @@
     <ol>
       <li>Each column of the scorecard is one round, headed by the number of <b>cards</b> dealt in it. The first column is the biggest round, and <span class="gold">NOW</span> marks the round you are on.</li>
       <li>Only the round being played is open. Every other round is locked, and the next round opens as soon as the current one is complete.</li>
-      <li>Players take it in turns to prophesy first. The first name entered starts round one, the second name starts round two, and so on, going back to the top of the list when everyone has had a turn. The rows <b>move each round</b> so that whoever prophesies first is always at the top.</li>
+      <li>Players take it in turns to prophesy first. The first name entered starts round one, the second name starts round two, and so on, going back to the top of the list when everyone has had a turn. The rows <b>slide into their new order each round</b> so that whoever prophesies first is always at the top.</li>
       <li>Every player <b>prophesies</b> how many tricks they will win. Type it in the top box of their cell. A prophecy cannot be more than the cards dealt, and the page will tell you if it is. In rounds of 10 or more cards, numbers can have two digits: type both digits, such as 1 then 2 for 12. A single 1 waits a second and a half for a second digit before it counts, or counts straight away when you move to another box.</li>
       <li>As soon as a prophecy is in, the cursor <b>jumps to the next player</b>, from the top row downwards. After the last one the keyboard closes.</li>
       <li>When everyone has prophesied, the prophecies <b>lock</b> and the <b>Bids</b> row shows the total of all the prophecies against the cards dealt: over, under or even.</li>
@@ -773,9 +778,37 @@
     var shown = Array.prototype.map.call(body.rows, function (tr) { return +tr.dataset.pi; });
     if (shown.join() === order.join()) return;
     var active = document.activeElement, inRows = !!active && body.contains(active);
+    var from = rowTops(body);
     order.forEach(function (pi) { body.appendChild(body.querySelector('tr[data-pi="' + pi + '"]')); });
+    if (!firstPaint) slideRows(body, from);
     // moving a row drops keyboard focus: give it back if that box can still be typed in
     if (inRows) { if (active.readOnly) active.blur(); else active.focus(); }
+  }
+
+  function rowTops(body) {
+    var tops = {}, base = body.getBoundingClientRect().top;
+    Array.prototype.forEach.call(body.rows, function (tr) { tops[tr.dataset.pi] = tr.getBoundingClientRect().top - base; });
+    return tops;
+  }
+  // Glide each row from where it was to where it is now. A row travelling down the table (last round's
+  // first prophet) passes over the others, so it gets a solid, raised look while it moves.
+  // The short pause lets the last score land and the keyboard close first.
+  function slideRows(body, from) {
+    if (!body.animate || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var to = rowTops(body);
+    Array.prototype.forEach.call(body.rows, function (tr) {
+      var dy = from[tr.dataset.pi] - to[tr.dataset.pi];
+      Array.prototype.forEach.call(tr.cells, function (cell) {
+        if (cell.slide) cell.slide.cancel();
+        cell.classList.remove('lift');
+        if (!dy) return;
+        if (dy < 0) cell.classList.add('lift');
+        var anim = cell.animate([{ transform: 'translateY(' + dy + 'px)' }, { transform: 'translateY(0)' }],
+          { duration: 900, delay: 450, easing: 'cubic-bezier(.65, 0, .35, 1)', fill: 'backwards' });
+        cell.slide = anim;
+        anim.onfinish = function () { cell.classList.remove('lift'); cell.slide = null; };
+      });
+    });
   }
 
   function refreshBids() {
