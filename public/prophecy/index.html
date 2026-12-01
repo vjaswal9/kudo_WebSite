@@ -460,7 +460,7 @@
       <li>Every player <b>prophesies</b> how many tricks they will win. Type it in the top box of their cell. A prophecy cannot be more than the cards dealt, and the page will tell you if it is. In rounds of 10 or more cards, numbers can have two digits: type both digits, such as 1 then 2 for 12. A single 1 waits a second and a half for a second digit before it counts, or counts straight away when you move to another box.</li>
       <li>As soon as a prophecy is in, the cursor <b>jumps to the next player</b>, from the top row downwards. After the last one the keyboard closes.</li>
       <li>When everyone has prophesied, the prophecies <b>lock</b> and the <b>Bids</b> row shows the total of all the prophecies against the cards dealt: over, under or even.</li>
-      <li>Play the round. Then type each player's <b>actual</b> tricks in the bottom box. The running total appears on the right of each cell, with that round's points beneath it.</li>
+      <li>Play the round. Then type each player's <b>actual</b> tricks in the bottom box. The cursor jumps to the next player in the same way. The running total appears on the right of each cell, with that round's points beneath it.</li>
     </ol>
 
     <h2>Scoring</h2>
@@ -1379,16 +1379,16 @@
     refreshTotals();
     return true;
   }
-  // After a prophecy, move on to the next player in turn order who still has to give one.
-  // When that was the last, close the keyboard so the bids total is in view.
-  function nextProphet(el) {
-    var pi = +el.dataset.pi, r = +el.dataset.r;
-    if (el.dataset.k !== 'p' || game.p[pi][r] === null) return;
+  // After a prophecy or an actual, move on to the next player in turn order who still has to give one.
+  // When that was the last, close the keyboard so the bids total or the scores are in view.
+  function nextPlayer(el) {
+    var pi = +el.dataset.pi, r = +el.dataset.r, k = el.dataset.k;
+    if (game[k][pi][r] === null) return;
     var order = playOrder(r), at = order.indexOf(pi);
     for (var i = 1; i < order.length; i++) {
       var q = order[(at + i) % order.length];
-      if (game.p[q][r] === null) {
-        $('board').querySelector('input[data-pi="' + q + '"][data-r="' + r + '"][data-k="p"]').focus();
+      if (game[k][q][r] === null) {
+        $('board').querySelector('input[data-pi="' + q + '"][data-r="' + r + '"][data-k="' + k + '"]').focus();
         return;
       }
     }
@@ -1404,11 +1404,11 @@
     if (ROUNDS[+el.dataset.r] >= 10 && digits === '1') {
       el._pend = setTimeout(function () {
         el._pend = null;
-        if (applyEntry(el) && document.activeElement === el) nextProphet(el);
+        if (applyEntry(el) && document.activeElement === el) nextPlayer(el);
       }, 1500);
       return;
     }
-    if (applyEntry(el)) nextProphet(el);
+    if (applyEntry(el)) nextPlayer(el);
   });
   $('board').addEventListener('focusout', function (e) {
     var el = e.target;
