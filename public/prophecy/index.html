@@ -82,6 +82,7 @@
   .primary:hover { filter: brightness(1.08); }
   .hint { color: var(--muted); font-size: 13px; margin: 8px 0 0; }
   .err { color: var(--neg); font-size: 14px; font-weight: 600; margin: 8px 0 0; }
+  .hint.order-hint { margin: 0 0 12px; }
   .ghost {
     padding: 9px 16px; border-radius: 10px; border: 1px solid var(--line); background: transparent; white-space: nowrap;
     color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; letter-spacing: .04em; cursor: pointer; transition: border-color .15s;
@@ -480,6 +481,7 @@
     <div class="counts" id="counts" role="group" aria-labelledby="count-label"></div>
     <p class="hint" id="round-hint"></p>
     <label class="field">Names</label>
+    <p class="hint order-hint">Add names in order of play</p>
     <div class="names" id="names"></div>
     <label class="field" for="admin-pw">Admin password</label>
     <input class="pw" id="admin-pw" type="password" autocomplete="new-password" maxlength="64">
